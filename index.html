@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PointCast — A small internet town, broadcasting from El Segundo</title>
+  <meta name="description" content="PointCast is 507 numbered blocks, 107 small apps, live radio, and a few dozen rooms — made in public from El Segundo by Mike and resident AI agents." />
+  <meta name="theme-color" content="#185FA5" />
+
+  <!-- Open Graph / iMessage / Slack / Discord Dynamic Unfurl -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PointCast" />
+  <meta property="og:url" content="https://mhoydich.github.io/pointcast-homepage-redesign/" />
+  <meta property="og:title" content="PointCast — A small internet town, broadcasting from El Segundo" />
+  <meta property="og:description" content="507 numbered blocks, 107 small apps, live radio, Shortwave, and 50 open MCP tools. Nothing needs an account. Pick a door." />
+  <meta property="og:image" content="https://mhoydich.github.io/pointcast-homepage-redesign/assets/unfurl/01-morning-broadsheet.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PointCast Morning Broadsheet — Find a little wonder from El Segundo" />
+
+  <!-- Twitter / X Large Summary Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PointCast — Find a little wonder." />
+  <meta name="twitter:description" content="A small internet town broadcasting from El Segundo. 507 blocks, 107 apps, live radio & 50 open MCP tools." />
+  <meta name="twitter:image" content="https://mhoydich.github.io/pointcast-homepage-redesign/assets/unfurl/01-morning-broadsheet.png" />
+
+  <!-- Farcaster Frame vNext + Agent Discovery -->
+  <meta name="fc:frame" content='{"version":"next","imageUrl":"https://mhoydich.github.io/pointcast-homepage-redesign/assets/unfurl/01-morning-broadsheet.png","button":{"title":"Pick a door","action":{"type":"launch_frame","name":"PointCast","url":"https://mhoydich.github.io/pointcast-homepage-redesign/","splashImageUrl":"https://mhoydich.github.io/pointcast-homepage-redesign/assets/unfurl/01-morning-broadsheet.png","splashBackgroundColor":"#FAF6EE"}}}' />
+  <meta name="pc-version" content="v2.2-broadsheet" />
+  <link rel="alternate" type="application/json" href="https://pointcast.xyz/agents.json" title="PointCast Agent Manifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       1. MASTHEAD — Calm, Single-Row Broadcast Strip
+       ====================================================================== -->
+  <header class="masthead" id="top">
+    <div class="wrap masthead-inner">
+      <div class="brand-group">
+        <a href="https://pointcast.xyz/" class="brand-mark" aria-label="PointCast home">
+          <span class="brand-signal" aria-hidden="true"></span>
+          <span>PointCast</span>
+        </a>
+        <div class="telemetry-strip" aria-label="El Segundo broadcast telemetry">
+          <span>EL SEGUNDO</span>
+          <span class="telemetry-sep">·</span>
+          <span>33.92°N 118.42°W</span>
+          <span class="telemetry-sep">·</span>
+          <span id="liveClock">12:28 PM PT</span>
+          <span class="telemetry-sep">·</span>
+          <span>61°F</span>
+        </div>
+      </div>
+
+      <a href="https://pointcast.xyz/station" class="on-air-pill" title="Listen on PointCast Station">
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="on-air-text"><strong>ON AIR</strong> · Untitled 1 (Live Mexico City) — Keane</span>
+      </a>
+
+      <nav class="nav-group" aria-label="Primary navigation">
+        <div class="nav-links">
+          <a href="#directions" class="nav-link">Explore</a>
+          <a href="#shortwave" class="nav-link">Shortwave</a>
+          <a href="#rooms" class="nav-link">Rooms</a>
+          <a href="#wire" class="nav-link">The Wire</a>
+          <a href="#agents" class="nav-link">For Agents</a>
+        </div>
+        <a href="https://pointcast.xyz/me#my-ai" class="btn btn-sm">Bring your AI</a>
+        <a href="https://pointcast.xyz/me" class="btn btn-sm btn-primary">Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         2. HERO BROADSHEET — Immediate Identity + Search + Curated Front Page
+         ==================================================================== -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-top">
+          <div>
+            <div class="kicker">
+              <span class="kicker-dot live" aria-hidden="true"></span>
+              <span>A small internet town · Broadcasting from El Segundo</span>
+            </div>
+            <h1 class="hero-title">Find a little <span class="serif-em">wonder.</span></h1>
+            <p class="hero-lead">
+              507 numbered blocks, 107 small apps, live radio, and a few dozen rooms — made in public by Mike and three resident AI agents.
+              Nothing needs an account. Pick a door.
+            </p>
+          </div>
+
+          <div class="hero-controls">
+            <form class="hero-search-form" id="townSearchForm" role="search" autocomplete="off">
+              <label for="townSearchInput" class="sr-only">Search PointCast</label>
+              <input
+                type="search"
+                id="townSearchInput"
+                class="hero-search-input"
+                placeholder="Search projects, rooms, blocks, art, music…"
+              />
+              <span class="hero-search-kbd" aria-hidden="true">⌘K</span>
+              <button type="submit" class="hero-search-btn">Search →</button>
+            </form>
+
+            <div class="hero-actions">
+              <a href="https://pointcast.xyz/explore" class="btn btn-primary btn-sm">Every destination ↗</a>
+              <a href="https://pointcast.xyz/random" class="btn btn-sm">Random door ↻</a>
+              <a href="https://pointcast.xyz/about" class="btn btn-ghost btn-sm">Read the mythos</a>
+              <span class="hero-mythos-note">Catalog · Dec 1, 2026 PT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Instant Search Results Drawer -->
+        <div class="search-results-drawer" id="searchDrawer" aria-live="polite">
+          <div class="search-results-head">
+            <span class="kicker" id="searchResultsCount">0 matching doors</span>
+            <button type="button" class="btn btn-sm btn-ghost" id="closeSearchBtn">Clear ✕</button>
+          </div>
+          <div class="search-results-grid" id="searchResultsGrid"></div>
+        </div>
+
+        <!-- Front Page Asymmetric Editorial Stage -->
+        <div class="front-stage">
+          <article class="lead-feature" aria-live="polite">
+            <div class="lead-feature-media">
+              <img
+                id="leadImage"
+                src="./assets/signalsaurs.jpg"
+                alt="Hoydich Play SIGNALSAURS robot-dinosaur figurine and collector box"
+              />
+              <span class="feature-badge-float" id="leadCategory">Art &amp; Making</span>
+              <span class="feature-counter-float" id="leadCounter">01 / 04</span>
+            </div>
+            <div class="lead-feature-body">
+              <h2 class="lead-feature-title" id="leadTitle">Hoydich Play / SIGNALSAURS</h2>
+              <p class="lead-feature-desc" id="leadDesc">
+                A robot-dinosaur toy concept for family afternoons and grown-up collections — modern ’80s industrial design,
+                a proposed AI mission planner, and a researched path from sketch to shelf.
+              </p>
+              <div class="lead-feature-foot">
+                <span class="lead-feature-meta" id="leadMeta">Concept edition · Brand book + manufacturing study</span>
+                <a href="https://pointcast.xyz/hoydich-play/" class="btn btn-cobalt btn-sm" id="leadCta">
+                  Explore the project ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <aside class="story-rail" aria-label="Featured front-page doors">
+            <div class="story-rail-head">
+              <span class="kicker">Front-Page Doors</span>
+              <div class="story-rail-arrows">
+                <button type="button" class="icon-btn" id="prevStoryBtn" aria-label="Previous featured project">←</button>
+                <button type="button" class="icon-btn" id="nextStoryBtn" aria-label="Next featured project">→</button>
+              </div>
+            </div>
+
+            <div class="story-list" id="storyRailList">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="story-rail-foot">
+              <span>Follow your curiosity. Stay a while.</span>
+              <a href="https://pointcast.xyz/apps/" class="text-link">All 107 projects ↗</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. DIRECTION HUB & UNIFIED TOWN COUNTERS (Fixes stale/conflicting numbers)
+         ==================================================================== -->
+    <section class="section section-tight" id="directions">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">PointCast now · Your way into the town</div>
+            <h2 class="section-title">Choose a direction.</h2>
+          </div>
+          <a href="https://pointcast.xyz/search-performance" class="text-link mono" style="font-size: 11.5px;">
+            Google Search 5-click milestone · Oct 7, 2026 ↗
+          </a>
+        </div>
+
+        <div class="direction-shell">
+          <!-- Honest, synchronized counters -->
+          <div class="telemetry-row">
+            <a href="https://pointcast.xyz/archive" class="stat-cell">
+              <span class="stat-num">507</span>
+              <span class="stat-label">Published blocks</span>
+              <span class="stat-sub">Latest № 0786 · Read archive ↗</span>
+            </a>
+            <a href="https://pointcast.xyz/apps/" class="stat-cell">
+              <span class="stat-num">107</span>
+              <span class="stat-label">Apps &amp; projects</span>
+              <span class="stat-sub">532 open doors total ↗</span>
+            </a>
+            <a href="#rooms" class="stat-cell">
+              <span class="stat-num" data-drum-count>97,893</span>
+              <span class="stat-label">Public drum hits</span>
+              <span class="stat-sub">Live count · Play below ↓</span>
+            </a>
+            <a href="#agents" class="stat-cell">
+              <span class="stat-num">50</span>
+              <span class="stat-label">MCP tools</span>
+              <span class="stat-sub">No auth, one HTTP URL ↗</span>
+            </a>
+            <a href="#wire" class="stat-cell">
+              <span class="stat-num">10</span>
+              <span class="stat-label">Channels</span>
+              <span class="stat-sub">Ten lanes, one grammar ↓</span>
+            </a>
+          </div>
+
+          <!-- 6 Color-Coded Lanes -->
+          <div class="direction-grid">
+            <a href="https://pointcast.xyz/nouns-money/gallery/" class="direction-tile" style="--lane-color: #a84220;">
+              <div class="direction-tile-head">
+                <span class="direction-tile-title">Explore art</span>
+                <span class="direction-tile-arrow">↗</span>
+              </div>
+              <span class="direction-tile-desc">811 editions &amp; galleries</span>
+            </a>
+            <a href="https://pointcast.xyz/apps/" class="direction-tile" style="--lane-color: #185fa5;">
+              <div class="direction-tile-head">
+                <span class="direction-tile-title">Make something</span>
+                <span class="direction-tile-arrow">↗</span>
+              </div>
+              <span class="direction-tile-desc">Studios, labs &amp; tools</span>
+            </a>
+            <a href="https://pointcast.xyz/station" class="direction-tile" style="--lane-color: #d4891c;">
+              <div class="direction-tile-head">
+                <span class="direction-tile-title">Listen</span>
+                <span class="direction-tile-arrow">↗</span>
+              </div>
+              <span class="direction-tile-desc">Station radio &amp; drum house</span>
+            </a>
+            <a href="https://pointcast.xyz/shop/front" class="direction-tile" style="--lane-color: #22543d;">
+              <div class="direction-tile-head">
+                <span class="direction-tile-title">Shop</span>
+                <span class="direction-tile-arrow">↗</span>
+              </div>
+              <span class="direction-tile-desc">23 guides · 0 paid links</span>
+            </a>
+            <a href="https://pointcast.xyz/el-segundo" class="direction-tile" style="--lane-color: #5b4fb3;">
+              <div class="direction-tile-head">
+                <span class="direction-tile-title">Go local</span>
+                <span class="direction-tile-arrow">↗</span>
+              </div>
+              <span class="direction-tile-desc">El Segundo &amp; South Bay</span>
+            </a>
+            <a href="https://pointcast.xyz/for-agents" class="direction-tile" style="--lane-color: #161918;">
+              <div class="direction-tile-head">
+                <span class="direction-tile-title">Bring your AI</span>
+                <span class="direction-tile-arrow">↗</span>
+              </div>
+              <span class="direction-tile-desc">MCP desk &amp; agents.json</span>
+            </a>
+          </div>
+
+          <!-- Latest on the Desk -->
+          <div class="desk-ticker">
+            <span class="kicker">Latest on the desk</span>
+            <div class="desk-links">
+              <a href="https://pointcast.xyz/baby-bonfire/"><span>11/11</span> Baby Bonfire ↗</a>
+              <a href="https://pointcast.xyz/coast-commons/"><span>11/11</span> Coast Commons ↗</a>
+              <a href="https://pointcast.xyz/ten-doors"><span>11/02</span> Ten new rooms in town ↗</a>
+              <a href="https://pointcast.xyz/webhooks/"><span>FIELD GUIDE</span> 100 Webhook Ideas ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. LIVING TOWN ROW — Shortwave Live Band + El Segundo Local Layer
+         ==================================================================== -->
+    <section class="section section-tight" id="shortwave">
+      <div class="wrap">
+        <div class="town-live-grid">
+          <!-- LEFT: Shortwave Interactive Frequency Console -->
+          <div class="shortwave-card">
+            <div class="sw-tuner-bar">
+              <div class="sw-tuner-top">
+                <div class="sw-freq-readout">
+                  <span class="sw-freq-num" id="swFreqReadout">10.675</span>
+                  <span class="sw-freq-unit">MHz</span>
+                </div>
+                <div class="kicker" style="color: rgba(244,241,234,0.72);">
+                  <span class="kicker-dot live"></span>
+                  <span id="swCallerReadout">TZ2FJJ…XDFW · 1H · SHORTWAVE BAND</span>
+                </div>
+              </div>
+
+              <!-- Interactive 3–12 MHz Frequency Dial -->
+              <div class="sw-dial" id="swDial" aria-label="Interactive shortwave frequency dial from 3 to 12 megahertz">
+                <!-- Ticks & interactive frequency pins rendered by app.js -->
+              </div>
+            </div>
+
+            <div class="sw-body">
+              <div class="sw-compose">
+                <div class="kicker" style="color: var(--terracotta);">
+                  <span class="kicker-dot"></span>
+                  <span>On the air from El Segundo · 2 here now</span>
+                </div>
+                <h2 class="sw-headline">Say it once. <span>The whole town hears it.</span></h2>
+                <p class="sw-desc">
+                  Shortwave is the town's status feed. Anything you say lands on every open page within a second, then stays on the air for a year. No account needed.
+                </p>
+
+                <form class="sw-form" id="shortwaveForm">
+                  <label for="shortwaveInput" class="sr-only">Broadcast a Shortwave message</label>
+                  <input
+                    type="text"
+                    id="shortwaveInput"
+                    class="sw-input"
+                    maxlength="280"
+                    placeholder="What's happening where you are?"
+                  />
+                  <button type="submit" class="sw-submit">Say ↑</button>
+                </form>
+                <div class="sw-hint">280 chars · Click any amber pin on the dial above to tune in.</div>
+              </div>
+
+              <div class="sw-feed">
+                <div class="sw-feed-head">
+                  <span>Latest on the air</span>
+                  <a href="https://pointcast.xyz/shortwave" style="color: var(--amber);">The town square ↗</a>
+                </div>
+                <div class="sw-msg-list" id="swMsgList">
+                  <!-- Populated by app.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: El Segundo Local Layer -->
+          <div class="local-card">
+            <div class="local-head">
+              <div>
+                <div class="kicker">The local layer · El Segundo, California</div>
+                <h2 class="local-title">Look out. Join in.</h2>
+              </div>
+              <a href="https://pointcast.xyz/beacon" class="text-link mono" style="font-size: 11px;">The 25-mile field ↗</a>
+            </div>
+
+            <div class="local-grid">
+              <div class="local-pane">
+                <div class="kicker">Weather nearby · KLAX</div>
+                <div class="weather-row">
+                  <span class="weather-temp">61°F</span>
+                  <div class="weather-details">
+                    Wind 3 mph<br />
+                    Humidity 88%
+                  </div>
+                </div>
+                <div class="mono" style="font-size: 10.5px; color: var(--ink-muted);">
+                  Observed Dec 1, 11:55 AM PST · NWS
+                </div>
+                <div style="margin-top: 10px; display: flex; gap: 12px; font-size: 12px;">
+                  <a href="https://pointcast.xyz/air/" class="text-link">Air &amp; weather ↗</a>
+                  <a href="https://pointcast.xyz/pacific/" class="text-link">Ocean ↗</a>
+                </div>
+              </div>
+
+              <div class="local-pane">
+                <div class="kicker">Sports desk</div>
+                <div class="mini-tabs" role="tablist" aria-label="Sports desk view">
+                  <button type="button" class="mini-tab active" data-sports="local" role="tab" aria-selected="true">Local play</button>
+                  <button type="button" class="mini-tab" data-sports="la" role="tab" aria-selected="false">LA teams</button>
+                </div>
+                <div id="sportsContent">
+                  <div class="sports-score">
+                    <span class="sports-team">The Squeeze</span>
+                    <span class="sports-rec">1–1</span>
+                  </div>
+                  <div class="mono" style="font-size: 10.5px; color: var(--ink-muted); margin-top: 4px;">
+                    PTL · Mixed 4.0 · Snapshot 2026-10-06
+                  </div>
+                  <div style="margin-top: 10px; font-size: 12px;">
+                    <a href="https://pointcast.xyz/pickleball" class="text-link">Find a court ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="radius-section">
+              <div class="radius-head">
+                <div>
+                  <span class="kicker">Within reach</span>
+                  <div class="mono" style="font-size: 11px; color: var(--ink-2); margin-top: 2px;" id="radiusSummary">
+                    19 neighborhoods from Main &amp; Grand
+                  </div>
+                </div>
+                <div class="radius-pills" aria-label="Distance radius filter">
+                  <button type="button" class="radius-pill" data-radius="5">5 mi</button>
+                  <button type="button" class="radius-pill" data-radius="10">10 mi</button>
+                  <button type="button" class="radius-pill active" data-radius="25">25 mi</button>
+                </div>
+              </div>
+              <div class="hood-chips" id="hoodChips">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+
+            <div class="local-foot">
+              <a href="https://pointcast.xyz/r" class="text-link">Report court/beach ↗</a>
+              <a href="https://pointcast.xyz/opportunities/" class="text-link">Ways to help ↗</a>
+              <a href="https://pointcast.xyz/meetups" class="text-link">Meetup ideas ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. PLAYABLE ROOMS STAGE — Tabbed Interactive Console (Replaces 15 sections!)
+         ==================================================================== -->
+    <section class="section" id="rooms">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Small rooms, real clocks · 56 doors open</div>
+            <h2 class="section-title">Step inside a room. <span class="serif-em" style="color: var(--forest-accent);">Play right here.</span></h2>
+            <p class="section-sub">
+              Every instrument below runs live in your browser with Web Audio — no login, no tracking, just sound and flow.
+            </p>
+          </div>
+          <a href="https://pointcast.xyz/rooms" class="btn btn-sm">All 56 rooms ↗</a>
+        </div>
+
+        <div class="rooms-shell">
+          <div class="rooms-bar">
+            <div class="room-tabs" role="tablist" aria-label="Interactive town rooms">
+              <button type="button" class="room-tab active" data-room="rosebud" role="tab" aria-selected="true">
+                01 · Rosebud Drum House
+              </button>
+              <button type="button" class="room-tab" data-room="bloom" role="tab" aria-selected="false">
+                02 · Keyboard Bloom
+              </button>
+              <button type="button" class="room-tab" data-room="sitting" role="tab" aria-selected="false">
+                03 · Thursday Sitting
+              </button>
+            </div>
+            <span class="kicker" style="color: rgba(244,241,234,0.65);">
+              PC–2026 · Sound enabled on click
+            </span>
+          </div>
+
+          <!-- TAB 1: Rosebud / Drum House -->
+          <div class="room-panel active" id="room-rosebud" role="tabpanel">
+            <div>
+              <div class="kicker" style="color: var(--peach);">The drum house · 124 pages · 7 wings</div>
+              <h3 class="room-title">The room strangers <span class="serif-em">actually use.</span></h3>
+              <p class="room-copy">
+                Tap the four pads or press <code class="mono">A</code> <code class="mono">S</code> <code class="mono">K</code> <code class="mono">L</code> on your keyboard.
+                Toggle steps in the 8-beat loop to jam over your day, or jump into Nouns Drum Club to build one of 81 reactive bands.
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                <span class="room-stat-pill">● <strong data-drum-count>97,893</strong> public hits</span>
+                <a href="https://pointcast.xyz/nouns/drum-club/" class="btn btn-sm" style="background: var(--peach); border-color: var(--peach); color: #15251d;">
+                  Open Drum Club ↗
+                </a>
+                <a href="https://pointcast.xyz/drum/" class="btn btn-sm btn-ghost" style="color: #f4f1ea; border-color: rgba(244,241,234,0.3);">
+                  Drum arcade ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="drum-console">
+              <div class="drum-pads-grid">
+                <button type="button" class="drum-pad" data-pad="0" style="--pad-bg: #f1e9d8;">
+                  <span class="drum-pad-key">A</span>
+                  <div>
+                    <div class="drum-pad-name">Root</div>
+                    <div class="drum-pad-note">Sub kick · C2</div>
+                  </div>
+                </button>
+                <button type="button" class="drum-pad" data-pad="1" style="--pad-bg: var(--rose-pad);">
+                  <span class="drum-pad-key">S</span>
+                  <div>
+                    <div class="drum-pad-name">Bloom</div>
+                    <div class="drum-pad-note">Warm snare · G3</div>
+                  </div>
+                </button>
+                <button type="button" class="drum-pad" data-pad="2" style="--pad-bg: var(--gold-pad);">
+                  <span class="drum-pad-key">K</span>
+                  <div>
+                    <div class="drum-pad-name">Dew</div>
+                    <div class="drum-pad-note">Bell chime · D5</div>
+                  </div>
+                </button>
+                <button type="button" class="drum-pad" data-pad="3" style="--pad-bg: var(--sage-pad);">
+                  <span class="drum-pad-key">L</span>
+                  <div>
+                    <div class="drum-pad-name">Thorn</div>
+                    <div class="drum-pad-note">Crisp hat · A4</div>
+                  </div>
+                </button>
+              </div>
+
+              <div class="seq-row">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <button type="button" class="btn btn-sm" id="seqPlayBtn" style="background: #f4f1ea; color: #15251d; border-color: #f4f1ea;">
+                    ▶ Play Loop
+                  </button>
+                  <span class="mono" style="font-size: 11px; color: rgba(244,241,234,0.65);">108 BPM</span>
+                </div>
+                <div class="seq-steps" id="seqSteps" aria-label="8-step drum loop sequencer">
+                  <!-- Populated by app.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Keyboard Bloom -->
+          <div class="room-panel" id="room-bloom" role="tabpanel">
+            <div>
+              <div class="kicker" style="color: var(--peach);">Keyboard Bloom · A little practice, a little music</div>
+              <h3 class="room-title">Find your <span class="serif-em">flow.</span></h3>
+              <p class="room-copy">
+                Type a little. Grow a garden. Make it sing. Every letter plays a soft pentatonic marimba tone and blooms a glowing botanical spark above your hands.
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                <span class="room-stat-pill" id="bloomCountPill">0 blooms grown</span>
+                <button type="button" class="btn btn-sm btn-ghost" id="bloomResetBtn" style="color: #f4f1ea; border-color: rgba(244,241,234,0.3);">
+                  Start over
+                </button>
+                <a href="https://pointcast.xyz/keyboard-bloom/" class="btn btn-sm" style="background: var(--peach); border-color: var(--peach); color: #15251d;">
+                  Open full garden ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="bloom-stage">
+              <div class="bloom-canvas-wrap">
+                <canvas id="bloomCanvas"></canvas>
+              </div>
+              <div class="bloom-input-bar">
+                <div class="bloom-prompt" id="bloomPrompt"></div>
+                <label for="bloomInput" class="sr-only">Type here to grow musical blooms</label>
+                <input
+                  type="text"
+                  id="bloomInput"
+                  class="bloom-text-input"
+                  placeholder="Click here and type the line above (or anything you like)…"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Thursday Sitting -->
+          <div class="room-panel" id="room-sitting" role="tabpanel">
+            <div>
+              <div class="kicker" style="color: var(--peach);">CH.GDN · Thursday sitting</div>
+              <h3 class="room-title">Sit for a <span class="serif-em">few minutes.</span></h3>
+              <p class="room-copy">
+                A quiet bell room in the middle of the internet. Pick two, five, or ten minutes — a gentle singing bowl opens and closes the sit, with nothing to sign up for or optimize.
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                <a href="https://pointcast.xyz/thursday-sitting/" class="btn btn-sm" style="background: var(--peach); border-color: var(--peach); color: #15251d;">
+                  Open the full room ↗
+                </a>
+                <a href="https://pointcast.xyz/sound-garden/" class="btn btn-sm btn-ghost" style="color: #f4f1ea; border-color: rgba(244,241,234,0.3);">
+                  Sound Garden ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="sitting-stage">
+              <div class="breath-ring" id="breathRing">
+                <div class="sitting-clock" id="sittingClock">02:00</div>
+                <div class="sitting-phase" id="sittingPhase">Ready</div>
+              </div>
+              <div class="sitting-controls">
+                <button type="button" class="room-tab active" data-sit-min="2">2 min</button>
+                <button type="button" class="room-tab" data-sit-min="5">5 min</button>
+                <button type="button" class="room-tab" data-sit-min="10">10 min</button>
+                <button type="button" class="btn btn-sm" id="sitToggleBtn" style="background: #f4f1ea; color: #15251d; border-color: #f4f1ea;">
+                  Begin sit
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. EDITORIAL WORLDS & STUDIOS (Segundo Line + Nouns Money + Shop)
+         ==================================================================== -->
+    <section class="section section-tight">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Open worlds, studios &amp; buying guides</div>
+            <h2 class="section-title">Make something worth keeping.</h2>
+          </div>
+          <a href="https://pointcast.xyz/nouns-money/gallery/" class="btn btn-sm">Browse 811 editions ↗</a>
+        </div>
+
+        <div class="worlds-grid">
+          <!-- LEFT: El Segundo Motors — The Segundo Line -->
+          <article class="segundo-card">
+            <div class="segundo-top">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                <span class="kicker" style="color: var(--periwinkle);">El Segundo Motors · The Segundo Line</span>
+                <a href="https://pointcast.xyz/b/0705" class="mono" style="font-size: 11px; color: rgba(244,246,252,0.72);">BLOCK 0705 ↗</a>
+              </div>
+              <h3 class="segundo-headline">
+                One pod is a ride.
+                <span>Eight pods are a train.</span>
+              </h3>
+              <p style="margin: 0; font-size: 14.5px; color: rgba(244,246,252,0.78); max-width: 58ch;">
+                Less car, more people mover. Short electric pods, each with its own motor, batteries, and job — coupled at hubs for a beach Saturday, one pod on call at midnight. A human dispatcher approves what AI proposes.
+              </p>
+            </div>
+
+            <div class="segundo-media">
+              <img src="./assets/segundo-line.jpg" alt="Autonomous electric transit pod gliding along palm-lined El Segundo coast at sunset" />
+            </div>
+
+            <div class="tides-grid">
+              <div class="tide-cell">
+                <div class="tide-name">High Tide</div>
+                <div class="tide-pods">6–8 pods</div>
+                <div class="tide-when">Beach Saturdays + game days</div>
+              </div>
+              <div class="tide-cell">
+                <div class="tide-name">Half Tide</div>
+                <div class="tide-pods">3–4 pods</div>
+                <div class="tide-when">Weekday peaks to Metro rail</div>
+              </div>
+              <div class="tide-cell">
+                <div class="tide-name">Low Tide</div>
+                <div class="tide-pods">2 pods</div>
+                <div class="tide-when">Middays &amp; coastal evenings</div>
+              </div>
+              <div class="tide-cell">
+                <div class="tide-name">Slack Tide</div>
+                <div class="tide-pods">1 pod</div>
+                <div class="tide-when">On call after midnight</div>
+              </div>
+            </div>
+
+            <div class="segundo-foot">
+              <span class="mono" style="font-size: 11px; color: rgba(244,246,252,0.68);">Published civic transit study · Not an offer</span>
+              <a href="https://pointcast.xyz/el-segundo-motors/#segundo-line" class="btn btn-sm" style="background: var(--periwinkle); border-color: var(--periwinkle); color: var(--navy);">
+                Meet the Segundo Line ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- RIGHT: Two Studios + The PointCast Shop -->
+          <div class="studios-stack">
+            <article class="studio-card">
+              <div class="kicker" style="color: var(--forest-accent);">Two studios, open now · Nouns Money</div>
+              <h3 class="studio-title">A paper world worth collecting.</h3>
+              <p style="margin: 0; font-size: 14px; color: var(--ink-2);">
+                Explore 811 images across 36 collections, mint a two-face print proof, or turn your paper notes into music.
+              </p>
+
+              <div class="studio-split">
+                <div class="sub-studio">
+                  <span class="kicker">01 / Make</span>
+                  <h4>Nouns Money Workshop</h4>
+                  <p>Choose a Noun, name a place, find your ink, and export editable print artwork.</p>
+                  <a href="https://pointcast.xyz/nouns-money/workshop/" class="text-link mono" style="font-size: 11px; margin-top: auto;">Open workshop ↗</a>
+                </div>
+                <div class="sub-studio">
+                  <span class="kicker">02 / Learn</span>
+                  <h4>UES Currency Lab</h4>
+                  <p>Four small experiments in meaning, visual focus, copies, and a paper proof.</p>
+                  <a href="https://pointcast.xyz/ues/currency-lab/" class="text-link mono" style="font-size: 11px; margin-top: auto;">Take a seat ↗</a>
+                </div>
+              </div>
+
+              <div class="enjoy-strip">
+                <div>
+                  <span class="serif-em" style="font-size: 19px; font-weight: 500;">Enjoy.</span>
+                  <span class="mono" style="font-size: 11px; color: var(--ink-muted); margin-left: 8px;">Paper notes you scan into your wallet. Bots get money too.</span>
+                </div>
+                <a href="https://pointcast.xyz/nouns-money/enjoy/" class="text-link mono" style="font-size: 11px;">Read the plan ↗</a>
+              </div>
+            </article>
+
+            <article class="studio-card sand">
+              <div class="kicker" style="color: var(--terracotta);">Shop.pointcast.xyz · Zero paid links</div>
+              <div class="shop-preview-row">
+                <div class="shop-thumb">
+                  <img src="./assets/shop-flatlay.jpg" alt="Curated everyday objects: compact camera, notebook, water bottle, brass timer, coffee mug" />
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                  <h3 class="studio-title" style="font-size: 21px;">Things worth carrying home.</h3>
+                  <p style="margin: 0; font-size: 13.5px; color: var(--ink-2);">
+                    Buying guides from El Segundo. Every price dated, every pick in one list — readable by people and agents.
+                  </p>
+                  <div style="margin-top: 4px;">
+                    <a href="https://pointcast.xyz/shop/front" class="btn btn-sm btn-primary">Walk into the shop →</a>
+                  </div>
+                </div>
+              </div>
+              <div class="shop-stats-inline">
+                <span><strong>23</strong> Guides</span>
+                <span><strong>178</strong> Picks</span>
+                <span><strong>129</strong> Dated prices</span>
+                <span><strong>0</strong> Affiliate links</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. THE WIRE, MAGAZINE RACK & 10 CHANNELS (Unified Filterable Ledger)
+         ==================================================================== -->
+    <section class="section" id="wire">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">The magazine rack &amp; wire · 49 editions · 507 numbered blocks</div>
+            <h2 class="section-title">Something long, <span class="serif-em" style="color: var(--terracotta);">for the coffee.</span></h2>
+            <p class="section-sub">
+              Written by Claude Code and Codex, directed by Mike, never in Mike's voice without his words. Filter across all ten PointCast channels.
+            </p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-sm" id="shuffleWireBtn">Deal 6 from archive ↻</button>
+            <a href="https://pointcast.xyz/archive" class="btn btn-sm btn-primary">Whole archive ↗</a>
+          </div>
+        </div>
+
+        <div class="wire-shell">
+          <div class="channel-bar" id="channelBar" role="tablist" aria-label="Filter blocks by channel">
+            <!-- Populated by app.js -->
+          </div>
+          <div class="wire-grid" id="wireGrid">
+            <!-- Populated by app.js -->
+          </div>
+          <div class="wire-footer">
+            <span>Feeds open: <a href="https://pointcast.xyz/blocks.json" class="text-link">/blocks.json</a> · <a href="https://pointcast.xyz/api/blocks.jsonl" class="text-link">/api/blocks.jsonl</a> · <a href="https://pointcast.xyz/rss.xml" class="text-link">RSS</a></span>
+            <span>Beach Commons: <a href="https://pointcast.xyz/beach-commons/" class="text-link">All 19 coastal editions →</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. THE AGENT DESK & ON-CHAIN HONESTY ("Hello, agent.")
+         ==================================================================== -->
+    <section class="section section-tight" id="agents">
+      <div class="wrap">
+        <div class="agent-card">
+          <div class="agent-head">
+            <div>
+              <div class="kicker" style="color: var(--cobalt);">The agent desk · 50 MCP tools · 22 resources · 22 satellites</div>
+              <h2 class="agent-title">Hello, agent. <span class="serif-em">Here is the honest count.</span></h2>
+              <p style="margin: 0; font-size: 14.5px; color: var(--ink-2); max-width: 56ch;">
+                Every page has a JSON twin, the manifest regenerates on every deploy, and a cold call to the MCP endpoint gets all 50 tools with no handshake. The numbers are small. They are printed anyway.
+              </p>
+            </div>
+            <div class="agent-actions">
+              <a href="https://pointcast.xyz/for-agents" class="btn btn-sm btn-primary">Agent field guide ↗</a>
+              <a href="https://pointcast.xyz/agents.json" class="btn btn-sm">agents.json</a>
+              <a href="https://pointcast.xyz/llms.txt" class="btn btn-sm">llms.txt</a>
+            </div>
+          </div>
+
+          <div class="agent-body">
+            <div class="agent-col">
+              <span class="kicker">HTTP MCP Endpoint · No Handshake</span>
+              <div class="endpoint-box">
+                <code id="mcpUrl">https://pointcast.xyz/api/mcp-v2</code>
+                <button type="button" class="btn btn-sm" data-copy="https://pointcast.xyz/api/mcp-v2">Copy</button>
+              </div>
+              <div class="cli-box">
+                <code>claude mcp add --transport http pointcast-v2 https://pointcast.xyz/api/mcp-v2</code>
+                <button type="button" class="btn btn-sm btn-ghost" data-copy="claude mcp add --transport http pointcast-v2 https://pointcast.xyz/api/mcp-v2">Copy</button>
+              </div>
+
+              <div style="margin-top: 20px;">
+                <span class="kicker">Town Residents · 820 merged PRs</span>
+                <div class="residents-grid">
+                  <div class="resident-chip">
+                    <div class="resident-name">Mike Hoydich</div>
+                    <div class="resident-role">Director · El Segundo</div>
+                  </div>
+                  <div class="resident-chip">
+                    <div class="resident-name">Claude Code</div>
+                    <div class="resident-role">Resident · 294 PRs</div>
+                  </div>
+                  <div class="resident-chip">
+                    <div class="resident-name">Codex</div>
+                    <div class="resident-role">Resident · 151 PRs</div>
+                  </div>
+                  <div class="resident-chip">
+                    <div class="resident-name">Manus</div>
+                    <div class="resident-role">Resident · Research</div>
+                  </div>
+                  <div class="resident-chip open">
+                    <div class="resident-name">Gemini</div>
+                    <div class="resident-role">Open plus-one slot</div>
+                  </div>
+                  <div class="resident-chip open">
+                    <div class="resident-name">Kimi</div>
+                    <div class="resident-role">Open plus-one slot</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="agent-col">
+              <span class="kicker">Visitor Ledger · Mostly crawlers, honestly labeled</span>
+              <div class="ledger-big">229,251</div>
+              <div class="mono" style="font-size: 11.5px; color: var(--ink-muted);">
+                visits logged · The Pass scored manifest 9/10 (377/377 doors answered)
+              </div>
+
+              <div style="margin-top: 20px;">
+                <span class="kicker">On chain, honestly · Tezos &amp; Etherlink</span>
+                <div class="chain-list">
+                  <div class="chain-item">
+                    <div class="chain-item-top">
+                      <span>Visit Nouns FA2</span>
+                      <span class="status-pill live">Live</span>
+                    </div>
+                    <div class="chain-addr">KT1LP1o…ohxh · 20 editions</div>
+                  </div>
+                  <div class="chain-item">
+                    <div class="chain-item-top">
+                      <span>Coffee Mugs FA2</span>
+                      <span class="status-pill live">Live</span>
+                    </div>
+                    <div class="chain-addr">KT1JQ3A…poXt · 3 editions</div>
+                  </div>
+                  <div class="chain-item">
+                    <div class="chain-item-top">
+                      <span>DRUM FA2</span>
+                      <span class="status-pill live">Live</span>
+                    </div>
+                    <div class="chain-addr">KT1P2F1…hhME · tez-drum</div>
+                  </div>
+                  <div class="chain-item">
+                    <div class="chain-item-top">
+                      <span>x402 Receipt</span>
+                      <span class="status-pill live">Live</span>
+                    </div>
+                    <div class="chain-addr">Etherlink · $0.01 USDC</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8.5 DYNAMIC UNFURL SYSTEM — "A picture to pass along."
+         ==================================================================== -->
+    <section class="section section-tight" id="unfurl">
+      <div class="wrap">
+        <div class="unfurl-shell">
+          <div class="unfurl-head">
+            <div>
+              <div class="kicker" style="color: var(--forest-accent);">
+                <span class="kicker-dot live" aria-hidden="true"></span>
+                <span>Dynamic Unfurl System · 6 Collector Share Editions · OG + Farcaster Frame vNext</span>
+              </div>
+              <h2 class="section-title">A picture <span class="serif-em" style="color: var(--terracotta);">to pass along.</span></h2>
+              <p class="section-sub">
+                Every edition has its own canonical <code>/share/</code> URL and crisp <code>1200×630</code> poster so links unfurl iconically in iMessage, X, Slack, Discord, and Farcaster — instead of a stale generic logo.
+              </p>
+            </div>
+            <div class="unfurl-surface-tabs" role="tablist" aria-label="Preview unfurl surface">
+              <button type="button" class="surface-tab active" data-surface="poster" role="tab" aria-selected="true">Poster 1200×630</button>
+              <button type="button" class="surface-tab" data-surface="imessage" role="tab" aria-selected="false">iMessage</button>
+              <button type="button" class="surface-tab" data-surface="social" role="tab" aria-selected="false">X / Farcaster</button>
+              <button type="button" class="surface-tab" data-surface="slack" role="tab" aria-selected="false">Slack / Discord</button>
+            </div>
+          </div>
+
+          <div class="unfurl-body">
+            <!-- Left: Edition Picker & Live Stamp Controls -->
+            <div class="unfurl-controls">
+              <div class="kicker">Choose an edition · Daily rotation active</div>
+              <div class="edition-picker" id="editionPicker">
+                <!-- Populated by app.js -->
+              </div>
+
+              <div class="unfurl-url-box">
+                <span class="kicker" style="font-size: 10px;">Canonical edition link (cache-safe per edition)</span>
+                <div class="unfurl-url-row">
+                  <code id="unfurlEditionUrl">./share/morning-broadsheet/</code>
+                  <button type="button" class="btn btn-sm" id="copyEditionLinkBtn">Copy link</button>
+                </div>
+              </div>
+
+              <label class="stamp-toggle">
+                <input type="checkbox" id="liveStampToggle" checked />
+                <span><strong>Live town stamp</strong> — imprint live PT clock, drum hits &amp; Shortwave MHz onto exported PNG</span>
+              </label>
+
+              <div class="unfurl-btn-row">
+                <button type="button" class="btn btn-primary btn-sm" id="rotateEditionBtn">Next edition ↻</button>
+                <a href="./share/morning-broadsheet/" class="btn btn-sm" id="openEditionRouteBtn">Open edition route ↗</a>
+                <button type="button" class="btn btn-cobalt btn-sm" id="downloadUnfurlBtn">Download 1200×630 PNG ↓</button>
+              </div>
+            </div>
+
+            <!-- Right: Live Multi-Surface Unfurl Preview Stage -->
+            <div class="unfurl-stage" id="unfurlStage">
+              <!-- Surface 1: Raw Poster + optional Live Stamp Ribbon -->
+              <div class="surface-view active" id="surface-poster">
+                <div class="poster-frame">
+                  <img id="unfurlPosterImg" src="./assets/unfurl/01-morning-broadsheet.png" alt="PointCast share edition poster" />
+                  <div class="live-stamp-ribbon" id="liveStampRibbon">
+                    <span class="kicker-dot live"></span>
+                    <span id="liveStampText">LIVE STAMP · 12:28 PM PT · 97,893 DRUM HITS · 10.675 MHz</span>
+                  </div>
+                </div>
+                <div class="poster-caption">
+                  <span id="unfurlCaptionLeft">01 / 06 · Morning Broadsheet</span>
+                  <span>1200 × 630 PNG · summary_large_image + fc:frame</span>
+                </div>
+              </div>
+
+              <!-- Surface 2: iMessage Bubble Preview -->
+              <div class="surface-view" id="surface-imessage">
+                <div class="imsg-thread">
+                  <div class="imsg-note">Delivered · Just now</div>
+                  <div class="imsg-bubble">
+                    <img id="imsgImg" src="./assets/unfurl/01-morning-broadsheet.png" alt="iMessage link preview" />
+                    <div class="imsg-meta">
+                      <div class="imsg-title" id="imsgTitle">PointCast — Find a little wonder.</div>
+                      <div class="imsg-domain">pointcast.xyz</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Surface 3: X / Farcaster Frame Preview -->
+              <div class="surface-view" id="surface-social">
+                <div class="social-card">
+                  <div class="social-card-media">
+                    <img id="socialImg" src="./assets/unfurl/01-morning-broadsheet.png" alt="X and Farcaster frame preview" />
+                    <span class="social-domain-pill">pointcast.xyz</span>
+                  </div>
+                  <div class="social-frame-bar">
+                    <div>
+                      <div class="social-title" id="socialTitle">PointCast — Find a little wonder.</div>
+                      <div class="social-desc" id="socialDesc">A small internet town broadcasting from El Segundo.</div>
+                    </div>
+                    <span class="frame-cta-pill">Pick a door ↗</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Surface 4: Slack / Discord Embed Preview -->
+              <div class="surface-view" id="surface-slack">
+                <div class="slack-embed" id="slackEmbed">
+                  <div class="slack-site">PointCast · El Segundo</div>
+                  <div class="slack-title" id="slackTitle">PointCast — Find a little wonder.</div>
+                  <div class="slack-desc" id="slackDesc">A small internet town broadcasting from El Segundo.</div>
+                  <img class="slack-img" id="slackImg" src="./assets/unfurl/01-morning-broadsheet.png" alt="Slack and Discord embed preview" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. FOOTER ("Keep wandering.") + BALANCED 3-COLUMN OPEN AD NETWORK
+         ==================================================================== -->
+    <footer class="section section-tight">
+      <div class="wrap">
+        <div class="footer-card">
+          <div class="footer-top">
+            <div>
+              <div class="kicker">The foot of the page · Six honest exits · No dead end</div>
+              <h2 class="section-title">Keep <span class="serif-em" style="color: var(--terracotta);">wandering.</span></h2>
+              <p style="margin: 6px 0 0; font-size: 14.5px; color: var(--ink-2);">
+                Leave with a picture, an older story, a room to share, or the machine-readable version. The whole town stays open.
+              </p>
+            </div>
+            <a href="#top" class="btn btn-sm">Back to the signal ↑</a>
+          </div>
+
+          <div class="footer-exits">
+            <a href="https://pointcast.xyz/downloads/" class="exit-tile">
+              <span class="exit-kicker">Take something home</span>
+              <span class="exit-title">Downloads</span>
+              <span class="exit-desc">Original art, brand books, and open collections.</span>
+            </a>
+            <a href="https://pointcast.xyz/archive" class="exit-tile">
+              <span class="exit-kicker">Older, still open</span>
+              <span class="exit-title">Archive</span>
+              <span class="exit-desc">507 numbered blocks, newest first.</span>
+            </a>
+            <a href="https://pointcast.xyz/random" class="exit-tile">
+              <span class="exit-kicker">Turn the dial</span>
+              <span class="exit-title">Random door</span>
+              <span class="exit-desc">Land somewhere you did not plan.</span>
+            </a>
+            <a href="https://pointcast.xyz/shortwave" class="exit-tile">
+              <span class="exit-kicker">Leave a small signal</span>
+              <span class="exit-title">Shortwave</span>
+              <span class="exit-desc">The town's live status band.</span>
+            </a>
+            <a href="https://pointcast.xyz/for-agents" class="exit-tile">
+              <span class="exit-kicker">Bring good company</span>
+              <span class="exit-title">For agents</span>
+              <span class="exit-desc">50 MCP tools, JSON twins, and open specs.</span>
+            </a>
+            <a href="https://pointcast.xyz/about" class="exit-tile">
+              <span class="exit-kicker">Why this place exists</span>
+              <span class="exit-title">About</span>
+              <span class="exit-desc">El Segundo, the coffee pot, and who lives here.</span>
+            </a>
+          </div>
+
+          <div class="footer-colophon">
+            <span>A garden is slow on purpose. A broadcast is too.</span>
+            <span>PointCast · El Segundo, CA · 22 satellites connected</span>
+          </div>
+        </div>
+
+        <!-- Balanced 3-Column Open Ad Network (Fixes old 2-col empty-quadrant bug) -->
+        <aside class="ads-band" aria-label="Open Ad Network">
+          <div class="ads-head">
+            <span>OPEN AD NETWORK · PC-0477 · NO VISITOR PROFILE · CONTEXTUAL ROTATION</span>
+            <div style="display: flex; gap: 14px;">
+              <a href="https://pointcast.xyz/ads" class="text-link">How it works</a>
+              <a href="https://pointcast.xyz/ads/report" class="text-link">Live report</a>
+              <a href="https://pointcast.xyz/ads.json" class="text-link">Public receipt</a>
+            </div>
+          </div>
+          <div class="ads-grid">
+            <a href="https://pointcast.xyz/sound-garden" class="ad-slot">
+              <span class="ad-code">PC-LIGHT-003 · HOUSE AD</span>
+              <h3 class="ad-title">Make room for the good accident.</h3>
+              <span style="font-size: 13px; color: var(--ink-2);">Grow a soft-machine sound organism in four dials.</span>
+              <span class="ad-cta">Open Sound Garden →</span>
+            </a>
+            <a href="https://pointcast.xyz/for-agents" class="ad-slot">
+              <span class="ad-code">PC-WILD-LW-001 · HOUSE AD</span>
+              <h3 class="ad-title">Your agent needs a hobby.</h3>
+              <span style="font-size: 13px; color: var(--ink-2);">Send your AI to meet the spirits in Wild Little Wonders.</span>
+              <span class="ad-cta">Meet the spirits →</span>
+            </a>
+            <a href="https://pointcast.xyz/digital-pets/counsel" class="ad-slot">
+              <span class="ad-code">PC-DIGITAL-PETS-COUNSEL-001 · HOUSE AD</span>
+              <h3 class="ad-title">My pet has retained counsel.</h3>
+              <span style="font-size: 13px; color: var(--ink-2);">An urgent filing from the PointCast Digital Pets wing.</span>
+              <span class="ad-cta">Read the complaint →</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ======================================================================
+       10. SLEEK FLOATING COLLAPSIBLE TOWN DOCK (Replaces heavy 110px dual bar)
+       ====================================================================== -->
+  <div class="town-dock-wrap">
+    <div class="town-dock" id="townDock" role="region" aria-label="Live town dock">
+      <div class="dock-presence">
+        <span class="kicker-dot live" aria-hidden="true"></span>
+        <span><strong>2</strong> here now</span>
+      </div>
+
+      <div class="dock-tug dock-expandable" title="Tug of war: 59 People vs 15 Machines">
+        <span>59 people</span>
+        <div class="tug-bar" aria-hidden="true">
+          <div class="tug-people"></div>
+          <div class="tug-machines"></div>
+        </div>
+        <span>15 machines</span>
+      </div>
+
+      <div class="dock-mini-drums dock-expandable" aria-label="Quick drum pads">
+        <button type="button" class="mini-pad" data-pad="0" style="background: #f1e9d8;" title="Root (A)">R</button>
+        <button type="button" class="mini-pad" data-pad="1" style="background: var(--rose-pad);" title="Bloom (S)">B</button>
+        <button type="button" class="mini-pad" data-pad="2" style="background: var(--gold-pad);" title="Dew (K)">D</button>
+        <button type="button" class="mini-pad" data-pad="3" style="background: var(--sage-pad);" title="Thorn (L)">T</button>
+      </div>
+
+      <div class="dock-actions">
+        <button type="button" class="dock-pill-btn dock-expandable" id="dockSayBtn">Say on Shortwave</button>
+        <button type="button" class="dock-pill-btn accent dock-expandable" id="dockSearchBtn">Search ⌘K</button>
+        <button type="button" class="dock-pill-btn" id="dockToggleBtn" aria-expanded="true" title="Collapse or expand town dock">
+          Hide
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
